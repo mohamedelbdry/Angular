@@ -1,0 +1,179 @@
+<section class="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-700">
+  <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-12 text-center">
+    🛒 Featured Products
+  </h2>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="flex justify-center py-20">
+    <p class="text-gray-500 dark:text-gray-400 text-lg animate-pulse">Loading products...</p>
+  </div>
+
+  <!-- Product grid -->
+  <div
+    *ngIf="!loading"
+    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 max-w-7xl mx-auto px-6"
+  >
+    <div
+      *ngFor="let product of products"
+      class="bg-white dark:bg-gray-800 rounded-2xl shadow-md hover:shadow-xl overflow-hidden flex flex-col transition-all transform hover:-translate-y-2 duration-300 border border-gray-100 dark:border-gray-700"
+    >
+      <!-- Product Image -->
+      <div class="relative">
+        <img
+          [src]="product.imageCoverUrl"
+          [alt]="product.title"
+          class="w-full h-64 object-cover bg-gray-100 dark:bg-gray-700"
+        />
+        <span
+          *ngIf="product.discount"
+          class="absolute top-3 left-3 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full shadow-sm"
+        >
+          {{ product.discount }}% OFF
+        </span>
+      </div>
+
+      <!-- Product Info -->
+      <div class="p-5 flex flex-col flex-grow">
+        <h3
+          class="text-lg font-semibold text-gray-800 dark:text-gray-100 truncate mb-2"
+          title="{{ product.title }}"
+        >
+          {{ product.title }}
+        </h3>
+
+        <p class="text-blue-600 dark:text-blue-400 font-bold text-xl mb-1">
+          ${{ product.price | number : '1.0-2' }}
+        </p>
+
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4" *ngIf="product.category?.name">
+          {{ product.category.name }}
+        </p>
+
+        <div class="flex items-center space-x-1 rtl:space-x-reverse">
+          <svg
+            class="w-4 h-4 text-yellow-300"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 22 20"
+          >
+            <path
+              d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"
+            />
+          </svg>
+          <svg
+            class="w-4 h-4 text-yellow-300"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 22 20"
+          >
+            <path
+              d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"
+            />
+          </svg>
+          <svg
+            class="w-4 h-4 text-yellow-300"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 22 20"
+          >
+            <path
+              d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"
+            />
+          </svg>
+          <svg
+            class="w-4 h-4 text-yellow-300"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 22 20"
+          >
+            <path
+              d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"
+            />
+          </svg>
+          <svg
+            class="w-4 h-4 text-gray-200 dark:text-gray-600"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 22 20"
+          >
+            <path
+              d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"
+            />
+          </svg>
+          <span
+            class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-sm dark:bg-blue-200 dark:text-blue-800 ms-3"
+            >5.0</span
+          >
+        </div>
+
+        <!-- Color Selection -->
+        <label class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Color:</label>
+        <select
+          [(ngModel)]="product.selectedColor"
+          class="mb-3 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          [disabled]="product.loadingCart"
+          (click)="$event.stopPropagation()"
+          (mousedown)="$event.stopPropagation()"
+        >
+          <option *ngFor="let c of product.colors" [value]="c">{{ c }}</option>
+        </select>
+
+        <!-- Quantity Input -->
+        <label class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Quantity:</label>
+        <input
+          type="number"
+          [(ngModel)]="product.quantity"
+          min="1"
+          class="mb-4 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          [disabled]="product.loadingCart"
+          (click)="$event.stopPropagation()"
+          (mousedown)="$event.stopPropagation()"
+        />
+
+        <!-- Add to Cart Button -->
+        <button
+          (click)="addToCart(product); $event.stopPropagation()"
+          [disabled]="product.loadingCart"
+          class="mt-auto w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 text-white py-2.5 rounded-lg font-semibold transition-all flex justify-center items-center shadow-sm hover:shadow-md"
+        >
+          <span *ngIf="!product.loadingCart">Add to Cart</span>
+          <svg
+            *ngIf="product.loadingCart"
+            class="animate-spin h-5 w-5 text-white"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              class="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              stroke-width="4"
+            ></circle>
+            <path
+              class="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 00-8 8h4l-3 3 3 3H4z"
+            ></path>
+          </svg>
+        </button>
+
+        <!-- View Details Button -->
+        <a
+          [routerLink]="['/product', product.id]"
+          class="mt-3 text-center text-blue-600 dark:text-blue-400 font-semibold hover:underline"
+          (click)="$event.stopPropagation()"
+        >
+          View Details
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
